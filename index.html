@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0d0d11" />
+  <title>Bateria Eletrônica — Sequenciador 16 Passos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-led" id="statusLed" aria-hidden="true"></div>
+        <div>
+          <h1>BATERIA ELETRÔNICA</h1>
+          <p class="subtitle">Sintetizador Web Audio · 8 Sons · 16 Passos</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="volume-control" title="Volume Geral">
+          <span class="control-label">VOL</span>
+          <input type="range" id="masterVolume" min="0" max="100" value="85" aria-label="Volume geral" />
+        </div>
+      </div>
+    </header>
+
+    <!-- Transport & Presets Bar -->
+    <section class="control-panel" aria-label="Controles de reprodução e batidas prontas">
+      <div class="transport-group">
+        <button id="playBtn" class="btn-play" type="button" aria-label="Tocar ou parar">
+          <span class="play-icon" id="playIcon" aria-hidden="true">▶</span>
+          <span id="playLabel">TOCAR</span>
+        </button>
+
+        <div class="bpm-box">
+          <div class="bpm-header">
+            <span class="control-label">BPM</span>
+            <button id="tapTempoBtn" class="btn-mini" type="button" title="Clique no ritmo para definir o BPM">TAP</button>
+          </div>
+          <div class="bpm-controls">
+            <button id="bpmDown" class="btn-step" type="button" aria-label="Diminuir BPM">−</button>
+            <output id="bpmValue" class="bpm-readout" for="bpmSlider">105</output>
+            <button id="bpmUp" class="btn-step" type="button" aria-label="Aumentar BPM">+</button>
+          </div>
+          <input type="range" id="bpmSlider" min="50" max="190" value="105" aria-label="Controle de BPM" />
+        </div>
+      </div>
+
+      <div class="presets-group">
+        <span class="control-label">BATIDAS PRONTAS</span>
+        <div class="preset-buttons" role="group" aria-label="Batidas prontas">
+          <button class="btn-preset active" data-preset="funk" type="button">Funk</button>
+          <button class="btn-preset" data-preset="samba" type="button">Samba</button>
+          <button class="btn-preset" data-preset="rock" type="button">Rock</button>
+          <button id="clearBtn" class="btn-clear" type="button" title="Limpar todos os passos">Limpar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sequencer Grid -->
+    <main class="sequencer-card" aria-label="Grade de 16 passos">
+      <div class="sequencer-scroll" id="sequencerScroll">
+        <div class="sequencer-grid" id="sequencerGrid">
+          <!-- Header row with step numbers 1..16 rendered by JS -->
+        </div>
+      </div>
+      <div class="mobile-hint" aria-hidden="true">
+        <span>← Deslize a grade para ver os 16 passos · Toque no nome do som para testar</span>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <span>100% sintetizado em tempo real no navegador (sem arquivos de áudio)</span>
+      <span class="desktop-shortcut">Atalho: <kbd>Espaço</kbd> Tocar / Parar</span>
+    </footer>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
